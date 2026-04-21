@@ -17,27 +17,30 @@ const ContactSection = () => {
 
   try {
     const response = await fetch(
-      `https://api.airtable.com/v0/${import.meta.env.VITE_AIRTABLE_BASE_ID}/Form%20Submissions`,
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${import.meta.env.VITE_AIRTABLE_API_KEY}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          fields: {
-            Name: formData.name,
-            Email: formData.email,
-            Subject: formData.subject,
-            Message: formData.message,
-          },
-        }),
-      }
-    );
+  `https://api.airtable.com/v0/${import.meta.env.VITE_AIRTABLE_BASE_ID}/Form%20Submissions`,
+  {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${import.meta.env.VITE_AIRTABLE_API_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      fields: {
+        Name: formData.name,
+        Email: formData.email,
+        Subject: formData.subject,
+        Message: formData.message,
+      },
+    }),
+  }
+);
 
-    if (!response.ok) {
-      throw new Error("Failed to submit form");
-    }
+const data = await response.json();
+console.log("RESPONSE:", data);
+
+if (!response.ok) {
+  throw new Error(data?.error?.message || "Failed to submit form");
+}
 
     // Successful submission
     setIsSubmitted(true);
@@ -91,7 +94,7 @@ const ContactSection = () => {
     <div className="space-y-6">
       {/* EMAIL (ONLY ON TOP) */}
       <a
-        href="mailto:sadamashrafdev@gmail.com"
+        href="mailto:ubaidahmadwork@gmail.com"
         className="flex items-center gap-4 group"
       >
         <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
@@ -100,7 +103,7 @@ const ContactSection = () => {
         <div>
           <p className="text-sm text-muted-foreground">Email</p>
           <p className="text-foreground group-hover:text-primary transition-colors">
-            sadamashrafdev@gmail.com
+            ubaidahmadwork@gmail.com
           </p>
         </div>
       </a>
@@ -113,7 +116,7 @@ const ContactSection = () => {
         <div>
           <p className="text-sm text-muted-foreground">Pakistan Office</p>
           <p className="text-foreground mb-1">
-            +92 304 695 8943
+            +92 321 941 1992
           </p>
           <div className="flex items-center gap-2 text-muted-foreground">
             <MapPin size={16} />
@@ -122,39 +125,22 @@ const ContactSection = () => {
         </div>
       </div>
 
-      {/* BAKU */}
-      <div className="flex items-start gap-4 group">
-        <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
-          <Phone className="text-accent" size={20} />
-        </div>
-        <div>
-          <p className="text-sm text-muted-foreground">Baku Office</p>
-          <p className="text-foreground mb-1">
-            +944 706 675 597
-          </p>
-          <div className="flex items-center gap-2 text-muted-foreground">
-            <MapPin size={16} />
-            <span>
-              4th Floor, 69 Nizami St, Baku 1005, Azerbaijan
-            </span>
-          </div>
-        </div>
-      </div>
+  
 
-      {/* USA */}
+      {/* UK */}
       <div className="flex items-start gap-4 group">
         <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
           <Phone className="text-accent" size={20} />
         </div>
         <div>
-          <p className="text-sm text-muted-foreground">USA Office</p>
+          <p className="text-sm text-muted-foreground">UK Office</p>
           <p className="text-foreground mb-1">
-            +1 307 310 5878
+            +44 7577 316612
           </p>
           <div className="flex items-center gap-2 text-muted-foreground">
             <MapPin size={16} />
             <span>
-              30 N Gould Ste R, Sheridan WY 82801
+              124 City Road, London, EC1V 2NX, United Kingdom
             </span>
           </div>
         </div>
@@ -167,9 +153,9 @@ const ContactSection = () => {
     <h4 className="text-sm text-muted-foreground mb-4">Follow Us</h4>
     <div className="flex gap-3">
       {[
-        { icon: Linkedin, href: "https://www.linkedin.com/company/qubixn", label: "LinkedIn" },
-        { icon: Twitter, href: "https://x.com/qubixen", label: "Twitter" },
-        { icon: Github, href: "https://github.com/qubixen?tab=repositories", label: "GitHub" },
+   
+        { icon: Github, href: "https://github.com/ubaidAhmadRaza", label: "GitHub" },
+        { icon: Linkedin, href: "https://www.linkedin.com/in/ubaidahmadraza/", label: "LinkedIn" },
       ].map(({ icon: Icon, href, label }) => (
         <a
           key={label}

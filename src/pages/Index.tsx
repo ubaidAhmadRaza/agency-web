@@ -8,7 +8,7 @@ import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import { Process } from "@/components/Process";
 import { NetworkStats } from "@/components/NetworkStats";
-import { TeamMembers } from "@/components/TeamMembers";
+
 
 const Index = () => {
   return (
@@ -21,7 +21,7 @@ const Index = () => {
       <DevelopmentSection />
       <ProjectsSection />
       <NetworkStats />
-      <TeamMembers />
+
       <ContactSection />
       <Footer />
     </div>

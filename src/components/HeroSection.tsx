@@ -237,10 +237,10 @@ const HeroSection: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-[7.5vw] leading-[0.8] font-black tracking-tighter uppercase mb-6"
+            className="text-[5.5vw] leading-[0.8] font-black tracking-tighter uppercase mb-6"
             style={{ color: "#FFFFFF" }}
           >
-            AI & Automation <br />
+            Your Trusted AI Development <br />
             <span style={{ color: "transparent", WebkitTextStroke: "2px #82BB40" }}>
               Agency
             </span>
